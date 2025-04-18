@@ -1,0 +1,973 @@
+/* --- START OF FILE frontend/style.css --- */
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Patua+One&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Lora', 'Courier New', monospace, serif;
+    background-color: #000000;
+    color: #e0d6b8; /* Default text color */
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Align cabinet to top */
+    min-height: 100vh;
+    padding: 10px;
+    overflow-x: hidden; /* Prevent horizontal scroll */
+}
+
+.app-container {
+    width: 100%;
+    max-width: 1100px; /* Max width of the app */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+/* Main cabinet frame */
+.cabinet-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1165 / 1472; /* Aspect ratio of the background image */
+    margin: 0 auto;
+    max-width: calc(98vh * (1165 / 1472)); /* Limit width based on viewport height */
+    max-height: 98vh; /* Limit height to viewport */
+    overflow: visible; /* Allow elements like instructions to pop out */
+    perspective: 1000px; /* For 3D effects on cards */
+}
+
+.cabinet-background-image {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* Scale image while preserving aspect ratio */
+    z-index: 1; /* Background layer */
+    pointer-events: none; /* Make image non-interactive */
+}
+
+/* Area where Tarot cards are displayed */
+#card-display {
+    position: absolute;
+    z-index: 5; /* Above background, below buttons/output */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 3%; /* Space between cards */
+    /* Positioning based on cabinet image proportions */
+    bottom: 46%;
+    left: 24%;
+    width: 52%;
+    height: 17%;
+}
+
+/* Main payment/draw button */
+#draw-button.pay-button {
+    position: absolute;
+    z-index: 10; /* Above cards */
+    bottom: 37.5%;
+    left: 31%;
+    width: 38%;
+    height: 4.5%;
+    font-family: 'Patua One', Georgia, serif; /* Specific font for button */
+    font-size: clamp(0.7rem, 1.5vw, 1.1rem); /* Responsive font size */
+    line-height: 1; /* Prevent extra spacing */
+    font-weight: normal;
+    color: #402810; /* Dark text color */
+    background: linear-gradient(145deg, #f8e0a0, #e8c070); /* Gold gradient */
+    border: 2px solid #a07040; /* Dark gold border */
+    border-radius: 8px;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.4), inset 0 1px 2px rgba(255, 255, 255, 0.3); /* 3D effect */
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
+    animation: pulse-button 2.5s infinite ease-in-out; /* Subtle pulse animation */
+    display: flex; /* Center text */
+    justify-content: center;
+    align-items: center;
+    padding: 0 5px; /* Prevent text overflow */
+}
+
+#draw-button.pay-button:hover {
+    background: linear-gradient(145deg, #fce8b0, #f0c880); /* Lighter gold on hover */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.5), inset 0 1px 2px rgba(255, 255, 255, 0.4);
+    animation-play-state: paused; /* Pause pulse on hover */
+}
+
+#draw-button.pay-button:active {
+    transform: scale(0.97); /* Press effect */
+    box-shadow: 0 1px 3px rgba(0,0,0,0.3), inset 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+#draw-button.pay-button:disabled {
+    background: #888; /* Grey out when disabled */
+    color: #555;
+    cursor: not-allowed;
+    box-shadow: inset 0 1px 4px rgba(0,0,0,0.4);
+    border-color: #666;
+    transform: none; /* Disable press effect */
+    animation: none; /* Disable pulse */
+}
+
+/* Button pulse animation keyframes */
+@keyframes pulse-button {
+    0%, 100% { transform: scale(1); box-shadow: 0 3px 6px rgba(0,0,0,0.4), inset 0 1px 2px rgba(255, 255, 255, 0.3), 0 0 0px rgba(240, 200, 100, 0.3); }
+    50% { transform: scale(1.03); box-shadow: 0 4px 8px rgba(0,0,0,0.5), inset 0 1px 2px rgba(255, 255, 255, 0.3), 0 0 10px rgba(240, 200, 100, 0.5); }
+}
+
+/* Information icon (i) button */
+#info-trigger {
+    position: absolute;
+    z-index: 11; /* Above draw button */
+    cursor: pointer;
+    bottom: 37.5%;
+    left: 71.5%;
+    width: 4.5%;
+    height: 4.5%;
+    background-color: rgba(160, 112, 64, 0.0); /* Transparent background */
+    color: #f0e0a0; /* Light gold color */
+    border: none;
+    border-radius: 50%; /* Circular */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: clamp(1rem, 2vw, 1.5rem);
+    font-weight: bold;
+    line-height: 1;
+    box-shadow: none;
+    transition: background-color 0.2s, transform 0.2s, text-shadow 0.2s;
+    animation: pulse-info 2.5s infinite ease-in-out; /* Pulse animation */
+    animation-delay: 0.8s; /* Delay info pulse */
+}
+
+#info-trigger:hover {
+    background-color: rgba(180, 130, 80, 0.3); /* Subtle background on hover */
+    transform: scale(1.1);
+    text-shadow: 0 0 5px #f0e0a0; /* Glow effect */
+    animation-play-state: paused;
+}
+
+/* Info pulse animation keyframes */
+@keyframes pulse-info {
+    0%, 100% { transform: scale(1); text-shadow: 0 0 3px rgba(240, 220, 160, 0.3); }
+    50% { transform: scale(1.1); text-shadow: 0 0 8px rgba(240, 220, 160, 0.9); }
+}
+
+/* Main output area for fortune, balance, jackpot */
+.output-area {
+    position: absolute;
+    z-index: 5; /* Below buttons, above cards */
+    bottom: 4%;
+    left: 24%;
+    width: 52%;
+    height: 30%;
+    background-color: rgba(10, 8, 4, 0.85); /* Dark, semi-transparent */
+    border: 1px solid rgba(180, 140, 80, 0.6); /* Gold border */
+    border-radius: 6px;
+    padding: 1.5% 3% 1% 3%; /* Internal spacing */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between; /* Distribute space */
+    overflow: hidden; /* Hide overflow */
+}
+
+/* Instructions panel that pops up */
+#instructions-area.instructions {
+    position: absolute;
+    z-index: 15; /* Above almost everything */
+    /* Position near info trigger */
+    bottom: calc(37.5% + 4.5% + 0.5%); /* Above info trigger */
+    left: 60%;
+    width: 200px;
+    max-width: 35%;
+    /* Visibility handled by JS */
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    pointer-events: none; /* Not interactive when hidden */
+    transition: opacity 0.4s ease-out, max-height 0.4s ease-out, transform 0.3s ease-out;
+    transform: translateY(10px) scale(0.95); /* Start slightly down and small */
+    transform-origin: bottom right; /* Animate from bottom right */
+    background-color: rgba(30, 20, 10, 0.95); /* Dark background */
+    border: 1px solid #b08c50; /* Gold border */
+    border-radius: 6px;
+    padding: 15px 20px;
+    color: #d8c8a8; /* Text color */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.6); /* Drop shadow */
+}
+
+#instructions-area.instructions.is-visible {
+    opacity: 1;
+    max-height: 300px; /* Max height when visible */
+    overflow-y: auto; /* Allow scrolling if content exceeds max-height */
+    pointer-events: auto; /* Make interactive */
+    transform: translateY(0) scale(1); /* Animate to full size */
+    /* Custom scrollbar for browsers that support it */
+    scrollbar-width: thin;
+    scrollbar-color: #a07040 rgba(30, 20, 10, 0.8);
+}
+
+/* Style for separator line above specific list items */
+#instructions-area li.list-separator {
+    border-top: 1px solid rgba(180, 140, 80, 0.3); /* Creates the line */
+    margin-top: 10px; /* Adds space above the line */
+    padding-top: 10px; /* Adds space below the line, before the text */
+}
+
+/* Styling for instructions content */
+#instructions-area h3 {
+    font-family: 'Patua One', Georgia, serif;
+    color: #e0b070; /* Heading color */
+    text-align: center;
+    margin-bottom: 10px;
+    font-size: 1.1em;
+    font-weight: normal;
+}
+#instructions-area ul { list-style: disc; margin-left: 20px; line-height: 1.5; }
+#instructions-area li { margin-bottom: 8px; font-size: 0.9em; }
+#instructions-area strong { color: #f0c080; font-weight: 600; }
+#instructions-area em { font-size: 0.9em; color: #a09070; font-style: italic; }
+
+/* Webkit scrollbar styling for instructions */
+#instructions-area.instructions::-webkit-scrollbar { width: 8px; }
+#instructions-area.instructions::-webkit-scrollbar-track { background: rgba(30, 20, 10, 0.8); border-radius: 4px; margin: 2px 0; }
+#instructions-area.instructions::-webkit-scrollbar-thumb { background-color: #a07040; border-radius: 4px; border: 1px solid rgba(40, 30, 20, 0.9); }
+#instructions-area.instructions::-webkit-scrollbar-thumb:hover { background-color: #b88a5a; }
+
+/* Individual Tarot card styling */
+.card {
+    position: relative;
+    flex: 1 1 30%; /* Allow cards to shrink/grow */
+    max-width: 31.5%; /* Limit max width */
+    aspect-ratio: 180 / 285; /* Tarot card aspect ratio */
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.7); /* Card shadow */
+    border: 1.5px solid #a89060; /* Gold border */
+    background-color: #1a1712; /* Dark background if image fails */
+    /* Animation setup */
+    opacity: 0; /* Start invisible */
+    transform-style: preserve-3d;
+    transform: rotateY(180deg) scale(0.8); /* Start flipped and small */
+    transform-origin: center center;
+    transition: opacity 0.6s ease-out, transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Flip animation */
+}
+/* Staggered animation delays */
+#card-display > .card:nth-child(1) { transition-delay: 0.1s; }
+#card-display > .card:nth-child(2) { transition-delay: 0.3s; }
+#card-display > .card:nth-child(3) { transition-delay: 0.5s; }
+
+.card.is-visible {
+    opacity: 1; /* Become visible */
+    transform: rotateY(0deg) scale(1); /* Flip to front and full size */
+}
+
+.card img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* Fit image within card bounds */
+    border-radius: 2.5px; /* Slight rounding inside border */
+    backface-visibility: hidden; /* Hide back during flip */
+}
+
+/* Fortune display area */
+#fortune-display.oracle-screen {
+    width: 100%;
+    flex-grow: 1; /* Take up available vertical space */
+    color: #e8d8b8; /* Default text color */
+    font-size: clamp(0.9rem, 1.6vw, 1.15rem); /* Responsive text */
+    line-height: 1.45;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.7); /* Subtle shadow */
+    font-family: 'Lora', Georgia, serif;
+    padding: 2% 2% 1% 2%; /* Internal padding */
+    text-align: center;
+    background: none;
+    border: none;
+    overflow-y: auto; /* Allow scrolling if fortune is long */
+    margin-bottom: 1%;
+    min-height: 3em; /* Ensure minimum height */
+    opacity: 0; /* Start hidden */
+    transition: opacity 0.5s ease-out, color 0.3s ease, background-color 0.2s ease, transform 0.3s ease;
+    cursor: default; /* Default cursor */
+}
+
+#fortune-display.oracle-screen.fortune-visible {
+    opacity: 1;
+    animation: fadeInSimple 0.8s ease-out forwards; /* Fade in animation */
+}
+
+#fortune-display.oracle-screen.fortune-win {
+    color: #ffd700; /* Gold color for wins */
+    font-weight: 600;
+    transform: scale(1.03); /* Slightly larger for emphasis */
+    text-shadow: 1px 1px 3px #000, 0 0 6px rgba(255, 215, 0, 0.6); /* Stronger shadow/glow */
+    animation: fadeInWin 1.2s ease-out forwards; /* Special win animation */
+}
+
+/* Fade in animations for fortune text */
+@keyframes fadeInSimple {
+    0% { opacity: 0; transform: translateY(10px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInWin {
+    0% { opacity: 0; transform: scale(0.9) translateY(10px); }
+    70% { opacity: 1; transform: scale(1.05) translateY(0); } /* Overshoot */
+    100% { opacity: 1; transform: scale(1.03) translateY(0); } /* Settle */
+}
+
+/* Custom scrollbar for fortune display */
+#fortune-display.oracle-screen::-webkit-scrollbar { width: 8px; }
+#fortune-display.oracle-screen::-webkit-scrollbar-track { background: rgba(10, 8, 4, 0.5); border-radius: 4px; }
+#fortune-display.oracle-screen::-webkit-scrollbar-thumb { background-color: #a07040; border-radius: 4px; border: 1px solid rgba(20, 15, 10, 0.8); }
+#fortune-display.oracle-screen::-webkit-scrollbar-thumb:hover { background-color: #b88a5a; }
+#fortune-display.oracle-screen { scrollbar-width: thin; scrollbar-color: #a07040 rgba(10, 8, 4, 0.5); }
+
+/* Key wins display area */
+#key-wins-display.key-wins {
+    width: 95%;
+    text-align: center;
+    font-size: clamp(0.7rem, 1.3vw, 0.8rem); /* Smaller font size */
+    line-height: 1.3;
+    padding: 1.5% 0;
+    margin-bottom: 1.5%;
+    border-top: 1px solid rgba(180, 140, 80, 0.3); /* Separator lines */
+    border-bottom: 1px solid rgba(180, 140, 80, 0.3);
+}
+.key-wins .jackpot-line { display: block; color: #ffd700; font-family: 'Patua One', Georgia, serif; font-weight: normal; }
+.key-wins .jackpot-line strong { color: #ffebb0; }
+.key-wins .other-wins-line { display: block; font-size: 0.9em; color: #a09070; font-style: italic; }
+
+/* Balance display area */
+#balance-info.balance-area {
+    width: 100%;
+    flex-shrink: 0; /* Don't shrink */
+    font-size: clamp(0.85rem, 1.5vw, 1.05rem);
+    font-weight: 600;
+    color: #c0b090; /* Muted gold */
+    text-shadow: 1px 1px 2px #000;
+    padding: 1% 1%;
+    text-align: center;
+    margin-bottom: 1%;
+}
+/* Flash animation for balance increase */
+@keyframes flashSuccessAnim {
+    0%, 100% { background-color: transparent; transform: scale(1); }
+    50% { background-color: rgba(100, 220, 100, 0.4); transform: scale(1.05); }
+}
+.balance-area.flash-success { animation: flashSuccessAnim 0.7s ease-out; }
+/* Warning flash (e.g., clicking withdraw with 0 balance) */
+@keyframes flashWarnAnim {
+    0%, 100% { background-color: transparent; transform: scale(1); }
+    50% { background-color: rgba(220, 100, 100, 0.4); transform: scale(1.05); }
+}
+.balance-area.flash-warn { animation: flashWarnAnim 0.7s ease-out; }
+
+
+/* Jackpot display area */
+#jackpot-info.jackpot-area {
+    width: 100%;
+    flex-shrink: 0; /* Don't shrink */
+    font-family: 'Patua One', Georgia, serif;
+    font-size: clamp(1.0rem, 1.8vw, 1.3rem); /* Larger font */
+    font-weight: normal;
+    color: #fff5b0; /* Bright jackpot color */
+    text-shadow: 1px 1px 5px #000, 0 0 10px rgba(255, 220, 100, 0.8); /* Jackpot glow */
+    padding: 1% 1%;
+    text-align: center;
+    border-top: 1px solid rgba(180, 140, 80, 0.5); /* Separator line */
+    transition: color 0.4s ease, text-shadow 0.4s ease; /* Smooth updates */
+}
+
+/* --- Added for Jackpot Flash --- */
+@keyframes jackpotFlashAnim {
+    0%, 100% {
+        color: #fff5b0;
+        text-shadow: 1px 1px 5px #000, 0 0 10px rgba(255, 220, 100, 0.8);
+    }
+    50% {
+        color: #ffffff; /* Brighter flash color */
+        text-shadow: 1px 1px 3px #111, 0 0 15px rgba(255, 255, 200, 1); /* Intense glow */
+    }
+}
+
+.jackpot-area.flash-update {
+    animation: jackpotFlashAnim 0.8s ease-out;
+}
+/* --- End Jackpot Flash --- */
+
+/* Deposit Button Styling */
+#deposit-button.deposit-btn { 
+    z-index: 9;
+    width: 45%;
+    height: 100%;
+    font-family: 'Patua One', Georgia, serif;
+    font-size: clamp(0.65rem, 1.3vw, 0.95rem);
+    line-height: 1;
+    font-weight: normal;
+    color: #402810;
+    background: linear-gradient(145deg, #f8e0a0, #e8c070);
+    border: 2px solid #a07040;
+    border-radius: 6px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.4), inset 0 1px 1px rgba(255, 255, 200, 0.2);
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 5px;
+} 
+
+#deposit-button.deposit-btn:hover {
+    background: linear-gradient(145deg, #fce8b0, #f0c880); /* Lighter gold */
+    box-shadow: 0 3px 6px rgba(0,0,0,0.5), inset 0 1px 1px rgba(255, 255, 200, 0.3);
+}
+
+#deposit-button.deposit-btn:active {
+    transform: scale(0.97);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.3), inset 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* Container using Flexbox */
+.bottom-buttons-container {
+    position: absolute;
+    bottom: 0%;
+    left: 10%;      /* Adjust for overall centering */
+    width: 80%;     /* Adjust */
+    height: 4%;     /* Adjust height */
+    z-index: 8;
+    display: flex;
+    justify-content: center; /* Center buttons horizontally */
+    align-items: center;   /* Center buttons vertically */
+    gap: 5%;               /* Adjust space BETWEEN buttons */
+}
+
+/* Deposit Button Styling */
+#deposit-button.deposit-btn {
+    /* REMOVED position: absolute, bottom, left */
+    z-index: 9;
+    width: 30%;         /* Adjust width (e.g., < 50%) */
+    height: 100%;       /* Fill container height */
+    font-family: 'Patua One', Georgia, serif;
+    font-size: clamp(0.65rem, 1.3vw, 0.95rem);
+    line-height: 1;
+    font-weight: normal;
+    color: #402810;
+    background: linear-gradient(145deg, #f8e0a0, #e8c070);
+    border: 2px solid #a07040;
+    border-radius: 6px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.4), inset 0 1px 1px rgba(255, 255, 200, 0.2);
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 5px;
+}
+#deposit-button.deposit-btn:hover {
+    background: linear-gradient(145deg, #fce8b0, #f0c880);
+    box-shadow: 0 3px 6px rgba(0,0,0,0.5), inset 0 1px 1px rgba(255, 255, 200, 0.3);
+}
+#deposit-button.deposit-btn:active {
+    transform: scale(0.97);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.3), inset 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+
+/* Withdraw button */
+#withdraw-button.withdraw-btn {
+    /* REMOVED position: absolute, bottom, left */
+    z-index: 9;
+    width: 30%;         /* Adjust width (e.g., same as deposit) */
+    height: 100%;       /* Fill container height */
+    font-family: 'Patua One', Georgia, serif;
+    font-size: clamp(0.65rem, 1.3vw, 0.95rem);
+    line-height: 1;
+    font-weight: normal;
+    color: #c0e0c0;
+    background: linear-gradient(145deg, #406040, #204020);
+    border: 2px solid #508050;
+    border-radius: 6px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.4), inset 0 1px 1px rgba(180, 255, 180, 0.2);
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease, opacity 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 5px;
+    opacity: 0.7;
+}
+#withdraw-button.withdraw-btn:hover:not(:disabled) {
+    background: linear-gradient(145deg, #507050, #305030);
+    box-shadow: 0 3px 6px rgba(0,0,0,0.5), inset 0 1px 1px rgba(180, 255, 180, 0.3);
+    opacity: 1;
+}
+#withdraw-button.withdraw-btn:active:not(:disabled) {
+    transform: scale(0.97);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.3), inset 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+#withdraw-button.withdraw-btn:disabled {
+    background: #555;
+    color: #888;
+    border-color: #666;
+    cursor: not-allowed;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.4);
+    transform: none;
+    opacity: 0.5;
+}
+
+/* Modal Styles */
+.modal-overlay {
+    position: fixed; /* Cover viewport */
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: rgba(15, 10, 5, 0.85); /* Dark overlay */
+    backdrop-filter: blur(5px); /* Blur background */
+    z-index: 900; /* High z-index */
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Align modal to top */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0s linear 0.4s;
+    padding: 3vh 15px 20px 15px;
+    overflow-y: auto; /* Allow overlay itself to scroll if needed */
+}
+
+.modal-overlay.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.4s ease;
+}
+
+.modal-content {
+    background-color: rgba(30, 20, 10, 0.97); /* Dark modal background */
+    background-image: linear-gradient(rgba(40,30,20,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(40,30,20,0.5) 1px, transparent 1px);
+    background-size: 15px 15px;
+    color: #e0d6b8; /* Modal text color */
+    padding: clamp(20px, 4vw, 40px); /* Responsive padding */
+    border: 1px solid #a07040; /* Gold border */
+    box-shadow: 0 5px 25px rgba(0,0,0,0.5); /* Modal shadow */
+    border-radius: 8px;
+    max-width: 500px; /* Max width */
+    width: 90%; /* Responsive width */
+    position: relative; /* For close button positioning */
+    text-align: center;
+    transform: scale(0.95);
+    transition: transform 0.4s ease;
+    max-height: 90vh; /* Limit height */
+    overflow-y: auto; /* Allow scrolling inside modal */
+}
+
+.modal-overlay.is-visible .modal-content {
+    transform: scale(1); /* Animate to full size */
+}
+
+/* Modal close button (X) */
+.modal-close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 2.2rem;
+    color: #a07040; /* Muted gold */
+    cursor: pointer;
+    line-height: 1;
+    padding: 0;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+    z-index: 910; /* Above modal content */
+}
+.modal-close:hover { color: #e0d6b8; } /* Brighter on hover */
+
+/* Modal content styling */
+.modal-content h2 {
+    font-family: 'Patua One', Georgia, serif;
+    color: #e0b070; /* Heading color */
+    margin-bottom: 15px;
+    font-size: clamp(1.2em, 3vw, 1.6em);
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+    font-weight: normal;
+}
+.modal-content p { margin-bottom: 15px; line-height: 1.4; font-size: clamp(0.9em, 2vw, 1.1em); }
+.modal-content p small { font-size: 0.8em; color: #a09070; } /* Small text */
+.modal-content p strong { color: #f0c080; font-weight: 600; } /* Highlighted text */
+
+/* QR Code container styling */
+#qrcode-container, #withdraw-qrcode-container {
+    margin: 15px auto;
+    background-color: white; /* White background for QR */
+    padding: 10px; /* Space around QR */
+    display: inline-block; /* Fit content */
+    border-radius: 4px;
+    line-height: 0; /* Prevent extra space */
+    max-width: 75%; /* Limit QR size relative to modal */
+    cursor: pointer; /* Indicate clickable */
+    transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    border: 2px solid transparent; /* Border used for copy feedback */
+    position: relative;
+}
+#qrcode-container:hover, #withdraw-qrcode-container:hover {
+    transform: scale(1.03); /* Slight zoom on hover */
+    box-shadow: 0 0 15px rgba(255, 220, 150, 0.5); /* Glow effect */
+}
+#qrcode-container:active, #withdraw-qrcode-container:active {
+    transform: scale(0.98); /* Press effect */
+}
+/* Style for QR container after successful copy */
+#qrcode-container.copy-success-qr, #withdraw-qrcode-container.copy-success-qr {
+    border-color: #77cc77; /* Green border */
+    box-shadow: 0 0 15px rgba(100, 220, 100, 0.6);
+    transform: scale(1.02);
+}
+
+/* QR Code canvas styling */
+#qrcode-canvas, #withdraw-qrcode-canvas {
+    display: block;
+    width: 100% !important; /* Override library inline styles if necessary */
+    max-width: 240px; /* Absolute max size */
+    height: auto !important; /* Maintain aspect ratio */
+    margin: 0 auto; /* Center within container */
+}
+
+/* Status message styling (Payment Modal) */
+#payment-status {
+    font-weight: bold;
+    min-height: 1.2em; /* Prevent layout shifts */
+    color: #ffcc66; /* Default: Waiting color */
+    font-size: clamp(0.9em, 2vw, 1.1em);
+    transition: color 0.3s ease;
+}
+#payment-status.paid { color: #77cc77; } /* Green for success */
+#payment-status.error { color: #ff6b6b; } /* Red for error */
+#payment-status.copy-feedback { color: #77cc77 !important; } /* Specific color for copy feedback */
+
+/* Status message styling (Withdraw Modal) */
+#withdraw-status {
+    font-weight: bold;
+    min-height: 1.2em;
+    color: #ffcc66; /* Default: Generating color */
+    font-size: clamp(0.9em, 2vw, 1.1em);
+    transition: color 0.3s ease;
+}
+#withdraw-status.paid { color: #77cc77; } /* Use "paid" class for success styling */
+#withdraw-status.error { color: #ff6b6b; } /* Red for error */
+
+/* Invoice/LNURL text display styling */
+.invoice-text, .lnurl-text {
+    display: block;
+    font-family: 'Courier New', Courier, monospace; /* Monospace font */
+    font-size: clamp(0.7rem, 1.2vw, 0.85rem);
+    line-height: 1.35;
+    color: #c0b090; /* Muted text color */
+    word-break: break-all; /* Wrap long strings */
+    white-space: normal; /* Allow wrapping */
+    background-color: rgba(0,0,0,0.4); /* Dark background */
+    padding: 10px 12px;
+    border-radius: 4px;
+    border: 1px dashed rgba(180, 140, 80, 0.4); /* Dashed border */
+    margin: 10px auto 15px auto;
+    max-width: 95%;
+    text-align: left; /* Align text left */
+    cursor: default; /* Default cursor */
+    max-height: 8em; /* Limit height, allow scroll */
+    overflow-y: auto;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.invoice-text.clickable-invoice, .lnurl-text.clickable-lnurl {
+    cursor: pointer; /* Pointer cursor when clickable */
+    border-style: solid; /* Change border style */
+    border-color: rgba(224, 176, 112, 0.6); /* Highlight border */
+}
+.invoice-text.clickable-invoice:hover, .lnurl-text.clickable-lnurl:hover {
+    background-color: rgba(30, 25, 18, 0.6); /* Darken background on hover */
+    color: #e0d6b8; /* Brighten text on hover */
+    border-color: rgba(240, 200, 100, 0.8); /* Brighter border on hover */
+}
+/* Style for text after successful copy */
+.invoice-text.copy-success, .lnurl-text.copy-success {
+    color: #77cc77 !important; /* Green text */
+    background-color: rgba(20, 50, 20, 0.5) !important; /* Greenish background */
+    text-align: center !important; /* Center "Copied!" text */
+    font-weight: 600 !important;
+    font-family: 'Lora', Georgia, serif !important; /* Use main font for feedback */
+    font-size: 1.1em !important;
+    border-color: #77cc77 !important; /* Green border */
+    cursor: default !important; /* Not clickable during feedback */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* --- Eye Glow Effect --- */
+.eye-glow {
+    position: absolute;
+    background-color: rgba(255, 220, 100, 0.5);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 2;
+    box-shadow: 0 0 8px 3px rgba(255, 200, 50, 0.7);
+    animation: pulse-eye-glow 3s infinite ease-in-out;
+    transform: translate(-50%, -50%);
+}
+
+.eye-glow-left {
+    top: 29.49%; /* Calculated % from top */
+    left: 47.44%; /* Calculated % from left */
+    width: 3%;  /* INCREASED Estimated % width */
+    height: 3%; /* INCREASED Estimated % height */
+    animation-delay: 0.2s; /* Slight offset */
+}
+
+.eye-glow-right {
+    top: 29.49%; /* Calculated % from top */
+    left: 51.73%; /* Calculated % from left */
+    width: 3%;  /* INCREASED Estimated % width */
+    height: 3%; /* INCREASED Estimated % height */
+}
+
+@keyframes pulse-eye-glow {
+    0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.6;
+        box-shadow: 0 0 8px 3px rgba(255, 200, 50, 0.7);
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.1); /* Slightly larger */
+        opacity: 0.9; /* Brighter */
+        box-shadow: 0 0 15px 6px rgba(255, 220, 100, 0.9); /* More intense glow */
+    }
+}
+/* --- End Eye Glow Effect --- */
+
+
+/* --- START: Styles for Withdraw Amount Input Area --- */
+
+/* Container for the amount label, input, and update button */
+.amount-input-container {
+    display: flex; /* Arrange items horizontally */
+    align-items: center; /* Align items vertically */
+    justify-content: center; /* Center items horizontally */
+    gap: 10px; /* Space between label, input, and button */
+    margin-bottom: 25px; /* Increased space below this section */
+    padding: 10px 0; /* Increased vertical padding */
+    border-bottom: 1px solid rgba(180, 140, 80, 0.2); /* Faint separator line below */
+    border-top: 1px solid rgba(180, 140, 80, 0.2); /* Faint separator line above */
+    max-width: 90%; /* Ensure it doesn't touch modal edges */
+    margin-left: auto;
+    margin-right: auto;
+    flex-wrap: wrap; /* Allow wrapping on small screens if needed */
+}
+
+.amount-input-container label {
+    margin-bottom: 0; /* Remove bottom margin since it's flex-aligned */
+    flex-shrink: 0; /* Prevent label from shrinking too much */
+    color: #c0b090;
+    font-size: 0.9em;
+    margin-right: 5px; /* Ensure a little space before input */
+}
+
+.amount-input-container input {
+    padding: 8px 10px; /* Adjusted padding */
+    border-radius: 4px;
+    border: 1px solid #a07040;
+    background-color: rgba(0,0,0,0.3);
+    color: #e0d6b8;
+    width: 100px; /* Adjusted width */
+    text-align: right;
+    font-size: 0.9em; /* MODIFIED: Reduced font size */
+    vertical-align: middle;
+}
+.amount-input-container input:focus {
+    outline: none;
+    border-color: #f0c080;
+    box-shadow: 0 0 5px rgba(240, 200, 100, 0.5);
+}
+
+/* Style for the "Update Link" button */
+.small-button {
+    padding: 6px 12px;
+    font-family: 'Patua One', Georgia, serif;
+    font-size: 0.85em;
+    line-height: 1.4; /* Adjusted */
+    color: #402810;
+    background: linear-gradient(145deg, #d8c090, #b8a060);
+    border: 1px solid #a07040;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
+    flex-shrink: 0;
+    vertical-align: middle;
+}
+
+.small-button:hover:not(:disabled) {
+    background: linear-gradient(145deg, #e8d0a0, #c8b070);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.small-button:active:not(:disabled) {
+    transform: scale(0.96);
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.2);
+}
+
+.small-button:disabled {
+    background: #777;
+    color: #aaa;
+    border-color: #888;
+    cursor: not-allowed;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.3);
+    transform: none;
+}
+
+/* Hide number input spinners */
+.amount-input-container input::-webkit-outer-spin-button,
+.amount-input-container input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.amount-input-container input[type=number] {
+  -moz-appearance: textfield;
+}
+
+/* --- END: Styles for Withdraw Amount Input Area --- */
+
+
+/* --- START: Withdraw Modal UI Cleanup --- */
+
+/* Adjust spacing for the Balance/Amount display line */
+#withdraw-amount-display {
+    margin-bottom: 20px; /* Increased space below this line */
+    font-size: 1.0em; /* Ensure consistent size */
+    color: #c0b090; /* Muted color */
+}
+#withdraw-amount-display strong { /* Example: Highlight amounts */
+    color: #e0d6b8;
+    font-weight: 600;
+}
+
+/* Add space above the instructional text */
+/* Target the <p> element immediately following the input container */
+.amount-input-container + p {
+    margin-top: 25px !important; /* Increased space above "Scan or copy..." text */
+    font-size: 0.9em;
+    line-height: 1.5;
+    color: #b0a080; /* Slightly dimmer text */
+}
+
+/* --- END: Withdraw Modal UI Cleanup --- */
+
+
+/* Remove bullet point from disclaimer note in instructions */
+#instructions-area li.disclaimer-note {
+    list-style: none;
+    margin-left: -15px; /* Adjust left margin slightly if needed to align text */
+}
+
+/* Media Queries for Responsiveness */
+@media (max-width: 1024px) { /* Smaller desktops / Large tablets */
+    #card-display { left: 22%; width: 56%; }
+    #draw-button.pay-button { left: 28%; width: 44%; }
+    #info-trigger { left: 74%; width: 5%; }
+    .output-area { left: 22%; width: 56%; }
+    #instructions-area.instructions { left: 60%; } /* Keep near trigger */
+}
+
+@media (max-width: 768px) { /* Tablets */
+    #draw-button.pay-button { bottom: 36%; left: 25%; width: 50%; }
+    #info-trigger { bottom: 36%; left: 77%; width: 8%; }
+    .output-area { left: 15%; width: 70%; }
+    #instructions-area.instructions { left: initial; right: 5%; width: 200px; max-width: 50%; bottom: 44%;} /* Move to right */
+    .modal-content { padding: 20px; }
+    #qrcode-container, #withdraw-qrcode-container { max-width: 80%; }
+    .amount-input-container { justify-content: space-around; } /* Better spacing on tablet */
+}
+
+Okay, understood! It's easy to get things mixed up when replacing code sections.
+
+Here is the complete, corrected code block for the entire @media (max-width: 480px) section in your style.css file. Replace your current @media (max-width: 480px) { ... } block with this one:
+
+CSS
+
+/* === REPLACE your entire '@media (max-width: 480px)' block with this === */
+
+@media (max-width: 480px) { /* Mobile phones */
+    body { padding: 5px; }
+    .cabinet-frame { max-width: 100%; max-height: 95vh; } /* Allow full width */
+
+    /* Make main button slightly smaller */
+    #draw-button.pay-button { bottom: 36%; left: 20%; width: 60%; height: 4%; }
+    #info-trigger { bottom: 36%; left: 82%; width: 10%; height: 4%; } /* Match button height */
+
+    /* Adjust output area */
+    .output-area {
+        bottom: 5%; /* Increased bottom margin */
+        left: 10%;
+        width: 80%;
+        height: 28%; /* Reduced height to make space below */
+        padding: 1.5% 2% 0.5% 2%; /* Fine-tune padding */
+    }
+    /* Slightly smaller text in output area */
+    #fortune-display.oracle-screen { font-size: clamp(0.8rem, 2.8vw, 1.0rem); line-height: 1.4; }
+    #key-wins-display.key-wins { font-size: 0.6rem; padding: 0.5% 0; margin-bottom: 0.8%; }
+    #balance-info.balance-area { font-size: clamp(0.75rem, 2.5vw, 0.9rem); padding: 0.5% 1%; margin-bottom: 0.8%; }
+    #jackpot-info.jackpot-area { font-size: clamp(0.9rem, 3vw, 1.1rem); padding: 0.5% 1%; }
+
+    /* --- Styles for mobile button layout --- */
+    .bottom-buttons-container {
+        bottom: 0.5%; /* Position container near bottom */
+        left: 5%;     /* Adjust horizontal position/centering */
+        width: 90%;    /* Adjust container width for mobile */
+        height: 4.5%;  /* Adjust container height slightly if needed */
+        gap: 3%;       /* Adjust space between buttons */
+        /* Inherits display:flex, justify-content:center, align-items:center */
+    }
+    #deposit-button.deposit-btn,
+    #withdraw-button.withdraw-btn {
+        width: 48%;    /* Adjust button widths (e.g., slightly less than 50% each) */
+        font-size: 0.75rem; /* Smaller font for mobile */
+        /* height: 100%; is inherited, should fill container */
+         /* Ensure NO left/bottom/position overrides are here */
+    }
+    /* --- End styles for mobile button layout --- */
+
+    /* Adjust modal content padding */
+    .modal-content { padding: 15px; }
+    .modal-content h2 { font-size: 1.1em; margin-bottom: 10px;}
+    .modal-content p { font-size: 0.85em; margin-bottom: 10px;}
+    #payment-status, #withdraw-status { font-size: 0.9em; }
+    .modal-close { font-size: 1.8rem; top: 5px; right: 10px; }
+    #qrcode-container, #withdraw-qrcode-container { max-width: 85%; padding: 5px;}
+    .invoice-text, .lnurl-text { font-size: 0.75rem; max-height: 6em; } /* Reduced max-height */
+
+    /* --- Mobile Cleanup Adjustments --- */
+    .amount-input-container {
+        flex-direction: column; /* Stack vertically */
+        gap: 8px;
+        align-items: stretch; /* Stretch items full width */
+        padding: 10px 0; /* More vertical padding when stacked */
+        border-top: none; /* Remove top border on mobile */
+        max-width: 100%;
+    }
+    .amount-input-container input {
+        width: 100%; /* Full width input */
+        text-align: center;
+    }
+    .amount-input-container button {
+        width: 100%; /* Full width button */
+    }
+    .amount-input-container label {
+        text-align: center; /* Center label */
+        margin-right: 0; /* No right margin needed when stacked */
+    }
+     .amount-input-container + p { /* 'Scan or copy...' text */
+        margin-top: 15px !important;
+    }
+    #withdraw-amount-display {
+        margin-bottom: 15px; /* Reduce bottom margin */
+    }
+    /* --- End Mobile Cleanup Adjustments --- */
+}
+
+/* --- END OF FILE frontend/style.css --- */
